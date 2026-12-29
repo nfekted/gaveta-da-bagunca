@@ -16,7 +16,7 @@ No GitHub, em **Settings → Pages → Source**, escolha **GitHub Actions**. Cad
 ## Criar um treco novo
 
 1. Crie `nome-do-treco/index.html` e o código em `src/nome-do-treco/`. O build acha a pasta sozinho.
-2. Coloque um link para ele na gaveta, em `index.html`.
+2. Coloque um link `.projeto` para ele na gaveta, em `index.html`. Projetos de outros repositórios entram do mesmo jeito, com o endereço completo.
 
 ## Amigo secreto
 

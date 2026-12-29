@@ -6,7 +6,7 @@ import { iniciarCadastro } from './cadastro.js';
 import { iniciarPresente } from './presente.js';
 
 const $ = id => document.getElementById(id);
-const telas = ['telaCadastro', 'telaResultado', 'telaSenha', 'telaPresente', 'telaRuim'].map($);
+const telas = ['telaInicio', 'telaCadastro', 'telaResultado', 'telaSenha', 'telaPresente', 'telaRuim'].map($);
 
 function mostrar(id) {
   telas.forEach(t => { t.hidden = t.id !== id; });
@@ -18,12 +18,15 @@ neve($('neve'));
 const cadastro = iniciarCadastro(mostrar);
 const presente = iniciarPresente(mostrar);
 
-// A mesma página cria o sorteio (sem nada depois do #) e abre um link recebido.
+// A mesma página apresenta (sem nada depois do #), cria o sorteio (#novo) e abre um link recebido.
 function rotear() {
   const hash = location.hash.slice(1);
-  $('linkDemo').hidden = hash !== '';
-  if (hash) presente.abrirLink(hash);
-  else cadastro.mostrar();
+  // quem já sorteou neste navegador cai direto na lista de envios
+  const inicio = hash === '' && !cadastro.temResultado();
+  $('linkDemo').hidden = inicio || (hash !== '' && hash !== 'novo');
+  if (inicio) mostrar('telaInicio');
+  else if (hash === '' || hash === 'novo') cadastro.mostrar();
+  else presente.abrirLink(hash);
 }
 addEventListener('hashchange', rotear);
 rotear();

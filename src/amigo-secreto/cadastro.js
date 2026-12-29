@@ -236,6 +236,7 @@ export function iniciarCadastro(mostrarTela) {
   });
 
   return {
+    temResultado: () => Boolean(estado.envios),
     mostrar() {
       if (estado.envios) { desenharResultado(); mostrarTela('telaResultado'); }
       else { desenharCadastro(); mostrarTela('telaCadastro'); }

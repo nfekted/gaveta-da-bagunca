@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffc53d">
+  <meta name="description" content="Ferramentas pequenas e gratuitas, guardadas numa gaveta só.">
+  <title>Gaveta da bagunça</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='8' width='28' height='18' rx='3' fill='%23a85a2a'/%3E%3Ccircle cx='16' cy='18' r='3' fill='%23ffc53d'/%3E%3C/svg%3E">
+</head>
+<body>
+  <main>
+    <section class="abre">
+      <h1><span>Gaveta</span> <span>da</span> <span>bagunça</span></h1>
+      <p>Ferramentas pequenas, daquelas que a gente precisa uma vez e nunca acha. Puxe a gaveta.</p>
+
+      <div class="movel">
+        <div class="interior" id="interior">
+          <a class="presente" href="amigo-secreto/">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#c9302c" d="M14 42h72v48H14z"/><path fill="#e5484d" d="M8 30h84v18H8z"/><path fill="#ffc53d" d="M43 30h14v60H43zM50 30C24 30 20 6 34 8s16 22 16 22 2-20 16-22 10 22-16 22z"/></svg>
+            <b>Amigo secreto</b>
+          </a>
+          <button type="button" class="treco dado" aria-label="Dado solto"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="14" width="72" height="72" rx="16" fill="#fff8ea"/><g fill="#1d2a27"><circle cx="33" cy="33" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="67" cy="67" r="7"/></g></svg></button>
+          <button type="button" class="treco botao-roupa" aria-label="Botão de roupa"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#2f7fd1"/><circle cx="50" cy="50" r="30" fill="none" stroke="#1f5f9f" stroke-width="5"/><g fill="#12385e"><circle cx="40" cy="40" r="6"/><circle cx="60" cy="40" r="6"/><circle cx="40" cy="60" r="6"/><circle cx="60" cy="60" r="6"/></g></svg></button>
+          <button type="button" class="treco clipe" aria-label="Clipe de papel"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M35 25v45a15 15 0 0 0 30 0V22a11 11 0 0 0-22 0v44a5 5 0 0 0 10 0V30" fill="none" stroke="#e7edf0" stroke-width="7" stroke-linecap="round"/></svg></button>
+          <button type="button" class="treco lapis" aria-label="Toco de lápis"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(45 50 50)"><rect x="40" y="6" width="20" height="62" fill="#ffc53d"/><path d="M40 68h20L50 92z" fill="#f2d3a8"/><path d="M46 82h8l-4 10z" fill="#1d2a27"/><rect x="40" y="6" width="20" height="12" fill="#e5737f"/></g></svg></button>
+          <button type="button" class="treco bolinha" aria-label="Bolinha de gude"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" fill="#2e9e6a"/><path d="M28 58q22-34 46-14" fill="none" stroke="#bdf0d8" stroke-width="9" stroke-linecap="round"/><circle cx="38" cy="34" r="7" fill="#fff"/></svg></button>
+        </div>
+        <button type="button" class="frente" id="frente" aria-expanded="true" aria-controls="interior">
+          <span class="puxador"></span><span class="so-leitor">Abrir ou fechar a gaveta</span>
+        </button>
+      </div>
+      <p class="dica">Dá para arrastar as tralhas. O presente leva ao amigo secreto.</p>
+    </section>
+
+    <section class="destaque">
+      <div class="revela">
+        <h2>Amigo secreto sem papelzinho</h2>
+        <p>Você cadastra a turma e a lista de desejos de cada um. O sorteio acontece no seu navegador e cada pessoa recebe um link que abre com 4 números.</p>
+        <div class="acoes">
+          <a class="botao" href="amigo-secreto/">Fazer um sorteio</a>
+          <a class="botao claro" href="amigo-secreto/#demo">Abrir um exemplo</a>
+        </div>
+      </div>
+      <a class="amostra" href="amigo-secreto/#demo" aria-label="Abrir um presente de exemplo">
+        <span>Você tirou</span><b>Tia Ana</b><em>Caneca térmica<br>Livro de receitas<br>Chinelo nº 37</em>
+      </a>
+    </section>
+
+    <section class="passos">
+      <h2 class="revela">Como funciona o sorteio</h2>
+      <ol>
+        <li class="revela"><b>Cadastre</b> nomes, listas de desejos e senhas. Se faltar criatividade, o site sorteia as senhas.</li>
+        <li class="revela"><b>Escolha as regras</b>: círculo fechado ou aleatório, e quem não pode sair com quem.</li>
+        <li class="revela"><b>Compartilhe</b> a mensagem de cada pessoa pelo WhatsApp ou por onde preferir.</li>
+      </ol>
+    </section>
+
+    <section class="privado revela">
+      <h2>Nada vai para um servidor</h2>
+      <p>Nomes e listas ficam no seu navegador e, cifrados, dentro dos links. A senha de 4 números protege da curiosidade da família, não de quem entende de programação e quer mesmo quebrar.</p>
+    </section>
+  </main>
+  <footer>A gaveta ainda tem espaço. Outros trecos vão aparecer aqui.</footer>
+
+  <script type="module" src="src/home/main.js"></script>
+</body>
+</html>

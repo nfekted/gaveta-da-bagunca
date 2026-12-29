@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f2d27">
+  <meta name="description" content="Sorteie o amigo secreto e mande para cada pessoa um link protegido por senha.">
+  <meta name="referrer" content="no-referrer">
+  <title>Amigo secreto · Gaveta da bagunça</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e5484d' d='M4 12h24v17H4z'/%3E%3Cpath fill='%23ffc53d' d='M14 8h4v21h-4zM2 9h28v5H2zM16 9C9 9 7 2 11 2s5 7 5 7 1-7 5-7 2 7-5 7z'/%3E%3C/svg%3E">
+</head>
+<body>
+  <canvas id="neve" aria-hidden="true"></canvas>
+
+  <header class="topo">
+    <a href="../">Gaveta da bagunça</a>
+    <a href="#demo" id="linkDemo">Ver um exemplo</a>
+  </header>
+
+  <main>
+    <!-- 1. cadastro -->
+    <section id="telaCadastro" hidden>
+      <div class="abertura">
+        <h1>Amigo secreto</h1>
+        <p>Cadastre a turma, sorteie e mande para cada pessoa um link que só abre com senha.</p>
+      </div>
+
+      <form id="formulario" autocomplete="off" novalidate>
+        <div class="bloco">
+          <h2>Quem vai participar</h2>
+          <p class="apoio">A lista de desejos de cada pessoa é o que vai aparecer para quem a tirar.</p>
+          <ol id="pessoas" class="pessoas"></ol>
+          <div class="acoes">
+            <button type="button" class="botao claro" id="maisUma">Adicionar pessoa</button>
+            <button type="button" class="botao claro" id="sortearSenhas">Sortear todas as senhas</button>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <h2>Regras do sorteio</h2>
+          <fieldset class="modos">
+            <legend class="so-leitor">Modo do sorteio</legend>
+            <label class="modo">
+              <input type="radio" name="modo" value="circular" checked>
+              <svg viewBox="0 0 80 56" aria-hidden="true"><g class="giro"><circle cx="40" cy="28" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/></g><g fill="currentColor"><circle cx="40" cy="8" r="6"/><circle cx="59" cy="22" r="6"/><circle cx="52" cy="44" r="6"/><circle cx="28" cy="44" r="6"/><circle cx="21" cy="22" r="6"/></g></svg>
+              <span><b>Circular</b>Fecha um círculo só com todo mundo. Duas pessoas nunca se tiram uma à outra.</span>
+            </label>
+            <label class="modo">
+              <input type="radio" name="modo" value="aleatorio">
+              <svg viewBox="0 0 80 56" aria-hidden="true"><path d="M13 16q13-13 26 0M39 24q-13 13-26 0M48 45L66 13M70 17L70 45M64 48H50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/><g fill="currentColor"><circle cx="11" cy="20" r="6"/><circle cx="41" cy="20" r="6"/><circle cx="46" cy="48" r="6"/><circle cx="69" cy="10" r="6"/><circle cx="70" cy="48" r="6"/></g></svg>
+              <span><b>Aleatório</b>Vale tudo, até duas pessoas se tirarem.</span>
+            </label>
+          </fieldset>
+
+          <h3>Quem não pode sair com quem</h3>
+          <div class="exclusao">
+            <select id="excluirA" aria-label="Primeira pessoa"></select>
+            <span>não sai com</span>
+            <select id="excluirB" aria-label="Segunda pessoa"></select>
+            <button type="button" class="botao claro" id="excluir">Bloquear</button>
+          </div>
+          <ul id="exclusoes" class="exclusoes"></ul>
+          <p class="apoio">Cada bloqueio vale para os dois lados.</p>
+        </div>
+
+        <p class="erro" id="erro" role="alert"></p>
+        <div class="final">
+          <button type="submit" class="botao grande" id="botaoSortear">Sortear</button>
+          <button type="button" class="texto" id="apagar">Apagar tudo</button>
+          <p class="apoio">O cadastro fica salvo só neste navegador.</p>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. resultado -->
+    <section id="telaResultado" hidden>
+      <div class="abertura">
+        <h1 tabindex="-1" id="tituloResultado">Sorteio feito!</h1>
+        <p>Mande a mensagem de cada pessoa. Ela leva o link e a senha, e não mostra na tela quem foi tirado.</p>
+      </div>
+      <div class="bloco">
+        <p class="progresso" id="progresso" role="status"></p>
+        <ul id="envios" class="envios"></ul>
+      </div>
+      <p class="apoio centro">Para não estragar a surpresa, não abra os links das outras pessoas.</p>
+      <div class="final">
+        <button type="button" class="botao claro" id="voltar">Mudar o cadastro e sortear de novo</button>
+        <button type="button" class="texto" id="apagarResultado">Apagar tudo</button>
+      </div>
+    </section>
+
+    <!-- 3. senha -->
+    <section id="telaSenha" class="cartao" hidden>
+      <h1 id="ola">Olá!</h1>
+      <p>Digite a senha que veio na mensagem para descobrir seu amigo secreto.</p>
+      <form id="formSenha" autocomplete="off">
+        <label class="so-leitor" for="senha">Senha de 4 números</label>
+        <input id="senha" class="pin" type="text" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="••••" required>
+        <p class="erro" id="erroSenha" role="alert"></p>
+        <button type="submit" class="botao grande" id="botaoAbrir">Abrir</button>
+      </form>
+    </section>
+
+    <!-- 4. presente -->
+    <section id="telaPresente" hidden>
+      <div class="palco" id="palco">
+        <article class="carta" id="carta" aria-live="polite">
+          <p>Você tirou</p>
+          <h2 id="nomeTirado" tabindex="-1"></h2>
+          <h3>Lista de desejos</h3>
+          <p class="lista" id="listaTirada"></p>
+        </article>
+        <button type="button" class="caixa" id="caixa" aria-label="Abrir o presente">
+          <span class="corpo"></span>
+          <span class="tampa"><span class="laco"></span></span>
+        </button>
+      </div>
+      <p class="dica" id="dica">Toque no presente</p>
+      <div class="final"><button type="button" class="botao claro" id="rever" hidden>Ver a animação de novo</button></div>
+    </section>
+
+    <section id="telaRuim" class="cartao" hidden>
+      <h1>Este link não abriu</h1>
+      <p>Ele parece incompleto. Peça para quem organizou mandar de novo.</p>
+      <a class="botao" href="./">Criar um sorteio</a>
+    </section>
+  </main>
+
+  <script type="module" src="../src/amigo-secreto/main.js"></script>
+</body>
+</html>

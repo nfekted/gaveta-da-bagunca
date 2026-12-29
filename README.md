@@ -18,6 +18,11 @@ No GitHub, em **Settings → Pages → Source**, escolha **GitHub Actions**. Cad
 1. Crie `nome-do-treco/index.html` e o código em `src/nome-do-treco/`. O build acha a pasta sozinho.
 2. Coloque um link `.projeto` para ele na gaveta, em `index.html`. Projetos de outros repositórios entram do mesmo jeito, com o endereço completo.
 
+## Bingo
+
+Os áudios ficam em `public/bingo/audio/` (`inicio`, `metade` e `1` a `99`), gravados com a ElevenLabs.
+As regras estão em `src/bingo/regras.js`.
+
 ## Amigo secreto
 
 Não há servidor. Cada link carrega nome e lista de quem foi tirado, compactados e cifrados (PBKDF2 + AES-GCM)

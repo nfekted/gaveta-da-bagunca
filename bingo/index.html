@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10283f">
+  <meta name="description" content="Sorteador de bingo de 10 a 99 números, com narração em português.">
+  <title>Bingo · Gaveta da bagunça</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e5484d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23fff8ea'/%3E%3Cpath d='M13 12h6l-4 9' fill='none' stroke='%231d2a27' stroke-width='2.5'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topo">
+    <a href="../">Gaveta da bagunça</a>
+  </header>
+
+  <main>
+    <h1>Bingo</h1>
+
+    <section class="maquina" id="maquina" aria-label="Globo do bingo">
+      <canvas id="globo" aria-hidden="true"></canvas>
+      <div class="cano" aria-hidden="true"></div>
+      <div class="pote">
+        <div class="bola" id="bola" aria-hidden="true"><span id="numero">?</span></div>
+      </div>
+      <p class="situacao" id="situacao" role="status"></p>
+    </section>
+
+    <div class="comandos">
+      <button type="button" class="botao claro" id="voltar">Voltar narração</button>
+      <button type="button" class="botao grande" id="jogar">Jogar</button>
+      <button type="button" class="botao claro" id="novo">Novo jogo</button>
+    </div>
+
+    <div class="lado">
+    <section class="painel">
+      <h2>Como vai ser</h2>
+      <label class="linha" for="max">Números no jogo: de 1 a <output id="maxValor">75</output></label>
+      <input type="range" id="max" min="10" max="99" value="75">
+      <p class="apoio" id="avisoMax" hidden>Para mudar a quantidade, comece um novo jogo.</p>
+
+      <fieldset class="intervalos">
+        <legend>Sorteio</legend>
+        <label><input type="radio" name="intervalo" value="0"><span>Manual</span></label>
+        <label><input type="radio" name="intervalo" value="1"><span>1 s</span></label>
+        <label><input type="radio" name="intervalo" value="2"><span>2 s</span></label>
+        <label><input type="radio" name="intervalo" value="3" checked><span>3 s</span></label>
+        <label><input type="radio" name="intervalo" value="5"><span>5 s</span></label>
+        <label><input type="radio" name="intervalo" value="10"><span>10 s</span></label>
+      </fieldset>
+
+      <label class="chave"><input type="checkbox" id="narracao" checked> Narração</label>
+    </section>
+
+    <section class="painel">
+      <h2>Já saiu?</h2>
+      <label class="so-leitor" for="busca">Número para conferir</label>
+      <input type="text" id="busca" inputmode="numeric" maxlength="2" placeholder="Digite o número" autocomplete="off">
+      <p class="resposta" id="resposta" role="status"></p>
+    </section>
+
+    <section class="painel">
+      <h2>Conferir cartela</h2>
+      <form id="formCartela">
+        <label class="apoio" for="cartela">Digite os números separados por vírgula, ponto ou espaço.</label>
+        <textarea id="cartela" rows="3" inputmode="decimal" placeholder="Ex.: 4 12 27 33 58" autocomplete="off"></textarea>
+        <button type="submit" class="botao">Conferir cartela</button>
+      </form>
+      <p class="resposta" id="veredito" role="status"></p>
+    </section>
+    </div>
+
+    <section class="painel historico">
+      <h2>Saíram <span id="contagem"></span></h2>
+      <p class="apoio" id="vazio">Os números aparecem aqui na ordem do sorteio. Toque em um para voltar até ele.</p>
+      <ol id="linha"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="../src/bingo/main.js"></script>
+</body>
+</html>
